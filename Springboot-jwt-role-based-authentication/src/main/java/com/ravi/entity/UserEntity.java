@@ -1,5 +1,6 @@
 package com.ravi.entity;
 
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.HashSet;
 import java.util.Set;
@@ -56,6 +57,12 @@ public class UserEntity {
 	
 	@Column(name="LAST_LOGIN")
 	private LocalDateTime lastLogin;
+	
+	@Column(name="CONTACT_NUMBER", nullable=false)
+	private Long contactNumber;
+	
+	@Column(name="DOB", nullable=false)
+	private LocalDate dob;
 	
 	@Column(name="CREATED_ON", updatable = false)
 	@CreationTimestamp

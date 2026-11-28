@@ -42,7 +42,7 @@ public class UserRoleEntity {
 	private String assignedBy;
 	
 	@Column(name="ROLE_ACTIVE", nullable=false)
-	private boolean active;
+	private boolean active=true;
 	
 	@ManyToOne(fetch=FetchType.LAZY)
 	@JoinColumn(name="USER_ID", nullable=false)

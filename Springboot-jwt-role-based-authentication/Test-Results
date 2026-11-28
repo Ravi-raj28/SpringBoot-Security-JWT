@@ -1,0 +1,44 @@
+# 29-11-2026
+
+POST http://localhost:6064/api/auth/register
+
+Body
+-------
+(1){
+    "fullName": "Raviraj",
+    "email": "raviraj28@outlook.com",
+    "password": "Ravi@123",
+    "gender": "MALE",
+    "dob": "1998-05-15",
+    "contactNumber": 9876543210
+}
+
+
+(2){
+    "fullName": "Yuvraj",
+    "email": "yuvi18@outlook.com",
+    "password": "Yuvi@123",
+    "gender": "MALE",
+    "dob": "2007-10-18",
+    "contactNumber": 9876543210
+}
+
+Response
+-------------
+
+(1){
+    "response": "CREATED",
+    "resultText": "User registered successfully",
+    "status": 201,
+    "timestamp": "2026-11-28T19:23:16.572749300Z"
+}
+
+
+(2){
+    "response": "CREATED",
+    "resultText": "User registered successfully",
+    "status": 201,
+    "timestamp": "2026-07-10T18:23:34.105671300Z"
+}
+
+

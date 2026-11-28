@@ -46,7 +46,7 @@ public class RoleEntity {
 	private String createdBy;
 	
 	@UpdateTimestamp
-	@Column(name="UPDATED_ON")
+	@Column(name="UPDATED_ON", insertable=false)
 	private LocalDateTime updatedOn;
 
 	@Column(name="UPDATED_BY")
