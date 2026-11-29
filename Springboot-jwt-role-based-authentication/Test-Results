@@ -13,6 +13,12 @@ Body
     "contactNumber": 9876543210
 }
 
+{
+    "response": "CREATED",
+    "resultText": "User registered successfully",
+    "status": 201,
+    "timestamp": "2026-11-28T19:23:16.572749300Z"
+}
 
 (2){
     "fullName": "Yuvraj",
@@ -23,18 +29,7 @@ Body
     "contactNumber": 9876543210
 }
 
-Response
--------------
-
-(1){
-    "response": "CREATED",
-    "resultText": "User registered successfully",
-    "status": 201,
-    "timestamp": "2026-11-28T19:23:16.572749300Z"
-}
-
-
-(2){
+{
     "response": "CREATED",
     "resultText": "User registered successfully",
     "status": 201,
