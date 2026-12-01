@@ -12,11 +12,8 @@ import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.io.Decoders;
 import io.jsonwebtoken.security.Keys;
-import lombok.AllArgsConstructor;
-
 
 @Service
-@AllArgsConstructor
 public class JwtService {
 	
 	@Value("${jwt.secret}")
@@ -27,6 +24,11 @@ public class JwtService {
 	
 	//Generate signing key
 	private SecretKey getSigningKey() {
+		
+		System.out.println(
+			    "JWT secret decoded length: "
+			    + Decoders.BASE64.decode(jwtSecretKey).length
+			);
 		
 		return Keys.hmacShaKeyFor(Decoders.BASE64.decode(jwtSecretKey));
 		

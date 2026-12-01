@@ -1,13 +1,20 @@
 package com.ravi.service.impl;
 
 import org.springframework.beans.BeanUtils;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatus;
+import org.springframework.security.authentication.AuthenticationManager;
+import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import com.ravi.dto.request.LoginRequest;
 import com.ravi.dto.request.UserRegistrationRequest;
 import com.ravi.dto.response.ApiResponse;
+import com.ravi.dto.response.LoginResponse;
 import com.ravi.entity.RoleEntity;
 import com.ravi.entity.UserEntity;
 import com.ravi.entity.UserRoleEntity;
@@ -15,12 +22,13 @@ import com.ravi.enums.RoleName;
 import com.ravi.repository.IRoleRepository;
 import com.ravi.repository.IUserRepository;
 import com.ravi.repository.IUserRoleRepository;
+import com.ravi.security.jwt.service.JwtService;
 import com.ravi.service.IUserService;
 
-import lombok.AllArgsConstructor;
+import lombok.RequiredArgsConstructor;
 
 @Service
-@AllArgsConstructor
+@RequiredArgsConstructor
 @Transactional
 public class UserServiceImpl implements IUserService {
 
@@ -33,12 +41,26 @@ public class UserServiceImpl implements IUserService {
 	
 	private final PasswordEncoder pwdEncoder;
 	
+	private final AuthenticationManager authManager;
+	
+	private final JwtService jwtService;
+	
+	@Value("${jwt.expiration}")
+	private Long expiration;	
+	
+	@Value("${jwt.token.type}")
+	private String tokenType;
+	
+	@Value("${auth.login.response}")
+	private String response;
+	
+	@Value("${auth.login.message}")
+	private String resultText;
+	
 	@Override
 	public ApiResponse registerUser(UserRegistrationRequest request) {
 		
 		
-		
-				
 		//Check whether the email is already exists
 		if(userRepository.existsByEmail(request.email())) {
 			
@@ -75,5 +97,30 @@ public class UserServiceImpl implements IUserService {
 		
 		return ApiResponse.success(HttpStatus.CREATED,"User registered successfully");
 	}//method
-
+	
+	
+	@Override
+	public LoginResponse userLogin(LoginRequest request) {
+		
+		Authentication authentication = authManager.authenticate(new UsernamePasswordAuthenticationToken(
+				             request.email(), 
+				             request.password()));
+		
+		//Get the autheticated object
+		UserDetails userDetails=(UserDetails)authentication.getPrincipal();
+		
+		//Generate the token
+		String accessToken = jwtService.generateToken(userDetails);
+		
+		//Get the expiration time
+		
+		return new LoginResponse(
+				"SUCCESS",
+				"User Authenticated Successfully",
+				accessToken,
+				tokenType,
+				expiration/1000);
+		
+	}//method
+	
 }//class
