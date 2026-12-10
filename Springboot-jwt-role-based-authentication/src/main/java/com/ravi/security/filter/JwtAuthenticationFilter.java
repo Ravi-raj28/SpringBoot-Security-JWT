@@ -39,6 +39,8 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter{
     	
     	//Token verification
     	if (authHeader == null || !authHeader.startsWith("Bearer ")) {
+    		
+    		    		
     	    filterChain.doFilter(request, response);
     	    return;
     	}//if
