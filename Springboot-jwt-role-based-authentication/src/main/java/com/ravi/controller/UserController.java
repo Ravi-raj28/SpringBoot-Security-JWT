@@ -42,6 +42,8 @@ public class UserController {
 		@GetMapping("/dashboard")
 		public ResponseEntity<String> userDashboard() {
 		    return ResponseEntity.ok("Welcome to User Dashboard");
-		}
-
+		}//method
+		
+		
+		
 }//class
