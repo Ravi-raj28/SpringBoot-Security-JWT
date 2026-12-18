@@ -1,0 +1,152 @@
+2026-12-18 15:28:50.436 N/A N/A N/A N/A [34mINFO [0;39m - HV000001: Hibernate Validator 9.1.6.Final
+2026-12-18 15:28:50.519 N/A N/A N/A N/A [34mINFO [0;39m - Starting SpringbootJwtRoleBasedAuthenticationApplication using Java 17.0.12 with PID 14864 (C:\Users\ravir\git\SpringBoot-Security-JWT\Springboot-jwt-role-based-authentication\target\classes started by ravir in C:\Users\ravir\git\SpringBoot-Security-JWT\Springboot-jwt-role-based-authentication)
+2026-12-18 15:28:50.520 N/A N/A N/A N/A [39mDEBUG[0;39m - Running with Spring Boot v4.2.0, Spring v7.1.0
+2026-12-18 15:28:50.522 N/A N/A N/A N/A [34mINFO [0;39m - No active profile set, falling back to 1 default profile: "default"
+2026-12-18 15:28:50.603 N/A N/A N/A N/A [34mINFO [0;39m - Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+2026-12-18 15:28:50.604 N/A N/A N/A N/A [34mINFO [0;39m - For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+2026-12-18 15:28:51.741 N/A N/A N/A N/A [34mINFO [0;39m - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-18 15:28:51.845 N/A N/A N/A N/A [34mINFO [0;39m - Finished Spring Data repository scanning in 88 ms. Found 3 JPA repository interfaces.
+2026-12-18 15:28:52.736 N/A N/A N/A N/A [34mINFO [0;39m - Tomcat initialized with port 6064 (http)
+2026-12-18 15:28:52.755 N/A N/A N/A N/A [34mINFO [0;39m - Initializing ProtocolHandler ["http-nio-6064"]
+2026-12-18 15:28:52.758 N/A N/A N/A N/A [34mINFO [0;39m - Starting service [Tomcat]
+2026-12-18 15:28:52.758 N/A N/A N/A N/A [34mINFO [0;39m - Starting Servlet engine: [Apache Tomcat/11.0.27]
+2026-12-18 15:28:52.840 N/A N/A N/A N/A [34mINFO [0;39m - Root WebApplicationContext: initialization completed in 2235 ms
+2026-12-18 15:28:53.148 N/A N/A N/A N/A [34mINFO [0;39m - HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-12-18 15:28:53.234 N/A N/A N/A N/A [34mINFO [0;39m - HHH000001: Hibernate ORM core version 7.4.15.Final
+2026-12-18 15:28:53.938 N/A N/A N/A N/A [34mINFO [0;39m - No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-18 15:28:53.989 N/A N/A N/A N/A [34mINFO [0;39m - HikariPool-1 - Starting...
+2026-12-18 15:28:54.431 N/A N/A N/A N/A [34mINFO [0;39m - HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@78b22c33
+2026-12-18 15:28:54.434 N/A N/A N/A N/A [34mINFO [0;39m - HikariPool-1 - Start completed.
+2026-12-18 15:28:54.527 N/A N/A N/A N/A [31mWARN [0;39m - HHH90000025: MySQLDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2026-12-18 15:28:54.563 N/A N/A N/A N/A [34mINFO [0;39m - HHH10001005: Database info:
+	Database JDBC URL [jdbc:mysql://localhost:3306/jwt_auth_db]
+	Database driver: MySQL Connector/J
+	Database dialect: MySQLDialect
+	Database version: 8.0.42
+	Default catalog/schema: jwt_auth_db/undefined
+	Autocommit mode: undefined/unknown
+	Isolation level: REPEATABLE_READ [default REPEATABLE_READ]
+	JDBC fetch size: none
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-12-18 15:28:56.396 N/A N/A N/A N/A [34mINFO [0;39m - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-18 15:28:56.546 N/A N/A N/A N/A [34mINFO [0;39m - Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-18 15:28:56.655 N/A N/A N/A N/A [34mINFO [0;39m - Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-12-18 15:28:57.709 N/A N/A N/A N/A [34mINFO [0;39m - Filter jwtFilterRegistration was not registered (disabled)
+2026-12-18 15:28:57.749 N/A N/A N/A N/A [39mDEBUG[0;39m - Filter 'httpRequestLoggingFilter' configured for use
+2026-12-18 15:28:57.856 N/A N/A N/A N/A [34mINFO [0;39m - Global AuthenticationManager configured with UserDetailsService bean with name customUserDetailsService
+2026-12-18 15:28:57.912 N/A N/A N/A N/A [31mWARN [0;39m - spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-12-18 15:28:58.526 N/A N/A N/A N/A [34mINFO [0;39m - Starting ProtocolHandler ["http-nio-6064"]
+2026-12-18 15:28:58.549 N/A N/A N/A N/A [34mINFO [0;39m - Tomcat started on port 6064 (http) with context path '/'
+2026-12-18 15:28:58.558 N/A N/A N/A N/A [34mINFO [0;39m - Started SpringbootJwtRoleBasedAuthenticationApplication in 8.844 seconds (process running for 9.78)
+2026-12-18 15:29:08.681 N/A N/A N/A N/A [34mINFO [0;39m - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-18 15:29:08.681 N/A N/A N/A N/A [34mINFO [0;39m - Initializing Servlet 'dispatcherServlet'
+2026-12-18 15:29:08.688 N/A N/A N/A N/A [34mINFO [0;39m - Completed initialization in 2 ms
+2026-12-18 15:29:09.511 POST /api/auth/login N/A N/A [31mWARN [0;39m - Authentication failed for request: /api/auth/login
+2026-12-18 15:29:09.575 POST /api/auth/login N/A N/A [31mWARN [0;39m - Resolved [org.springframework.security.authentication.BadCredentialsException: Bad credentials]
+2026-12-18 15:29:09.577 POST /api/auth/login 401 UNAUTHORIZED [31mWARN [0;39m - HTTP request completed
+2026-12-18 15:30:08.812 POST /api/user/register N/A N/A [1;31mERROR[0;39m - Validation failed.
+org.springframework.web.bind.MethodArgumentNotValidException: Validation failed for argument [0] in public org.springframework.http.ResponseEntity<com.ravi.dto.response.ApiResponse> com.ravi.controller.UserController.userRegistration(com.ravi.dto.request.UserRegistrationRequest): [Field error in object 'userRegistrationRequest' on field 'fullName': rejected value []; codes [NotBlank.userRegistrationRequest.fullName,NotBlank.fullName,NotBlank.java.lang.String,NotBlank]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [userRegistrationRequest.fullName,fullName]; arguments []; default message [fullName]]; default message [Full name is required]] 
+	at org.springframework.web.servlet.mvc.method.annotation.RequestResponseBodyMethodProcessor.resolveArgument(RequestResponseBodyMethodProcessor.java:164)
+	at org.springframework.web.method.support.HandlerMethodArgumentResolverComposite.resolveArgument(HandlerMethodArgumentResolverComposite.java:122)
+	at org.springframework.web.method.support.InvocableHandlerMethod.getMethodArgumentValues(InvocableHandlerMethod.java:224)
+	at org.springframework.web.method.support.InvocableHandlerMethod.invokeForRequest(InvocableHandlerMethod.java:174)
+	at org.springframework.web.servlet.mvc.method.annotation.ServletInvocableHandlerMethod.invokeAndHandle(ServletInvocableHandlerMethod.java:117)
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.invokeHandlerMethod(RequestMappingHandlerAdapter.java:938)
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.handleInternal(RequestMappingHandlerAdapter.java:857)
+	at org.springframework.web.servlet.mvc.method.AbstractHandlerMethodAdapter.handle(AbstractHandlerMethodAdapter.java:86)
+	at org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:963)
+	at org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:866)
+	at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1001)
+	at org.springframework.web.servlet.FrameworkServlet.doPost(FrameworkServlet.java:913)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:649)
+	at org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:872)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:710)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:132)
+	at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:59)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111)
+	at com.ravi.security.filter.HttpRequestLoggingFilter.doFilterInternal(HttpRequestLoggingFilter.java:31)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111)
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:131)
+	at org.springframework.security.web.FilterChainProxy.lambda$doFilterInternal$2(FilterChainProxy.java:235)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:378)
+	at org.springframework.security.web.access.intercept.AuthorizationFilter.doFilter(AuthorizationFilter.java:101)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:387)
+	at org.springframework.security.web.access.ExceptionTranslationFilter.doFilter(ExceptionTranslationFilter.java:126)
+	at org.springframework.security.web.access.ExceptionTranslationFilter.doFilter(ExceptionTranslationFilter.java:120)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:387)
+	at org.springframework.security.web.session.SessionManagementFilter.doFilter(SessionManagementFilter.java:132)
+	at org.springframework.security.web.session.SessionManagementFilter.doFilter(SessionManagementFilter.java:86)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:387)
+	at org.springframework.security.web.authentication.AnonymousAuthenticationFilter.doFilter(AnonymousAuthenticationFilter.java:101)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:387)
+	at org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter.doFilter(SecurityContextHolderAwareRequestFilter.java:181)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:387)
+	at org.springframework.security.web.savedrequest.RequestCacheAwareFilter.doFilter(RequestCacheAwareFilter.java:63)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:387)
+	at com.ravi.security.filter.JwtAuthenticationFilter.doFilterInternal(JwtAuthenticationFilter.java:44)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:387)
+	at org.springframework.security.web.authentication.logout.LogoutFilter.doFilter(LogoutFilter.java:110)
+	at org.springframework.security.web.authentication.logout.LogoutFilter.doFilter(LogoutFilter.java:96)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:387)
+	at org.springframework.security.web.header.HeaderWriterFilter.doHeadersAfter(HeaderWriterFilter.java:91)
+	at org.springframework.security.web.header.HeaderWriterFilter.doFilterInternal(HeaderWriterFilter.java:76)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:387)
+	at org.springframework.security.web.context.SecurityContextHolderFilter.doFilter(SecurityContextHolderFilter.java:82)
+	at org.springframework.security.web.context.SecurityContextHolderFilter.doFilter(SecurityContextHolderFilter.java:69)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:387)
+	at org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter.doFilterInternal(WebAsyncManagerIntegrationFilter.java:62)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:387)
+	at org.springframework.security.web.session.DisableEncodeUrlFilter.doFilterInternal(DisableEncodeUrlFilter.java:42)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:387)
+	at org.springframework.security.web.FilterChainProxy.doFilterInternal(FilterChainProxy.java:237)
+	at org.springframework.security.web.FilterChainProxy.doFilter(FilterChainProxy.java:195)
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:136)
+	at org.springframework.web.filter.ServletRequestPathFilter.doFilter(ServletRequestPathFilter.java:52)
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:136)
+	at org.springframework.web.filter.CompositeFilter.doFilter(CompositeFilter.java:74)
+	at org.springframework.security.config.annotation.web.configuration.WebSecurityConfiguration$CompositeFilterChainProxy.doFilter(WebSecurityConfiguration.java:317)
+	at org.springframework.web.filter.DelegatingFilterProxy.invokeDelegate(DelegatingFilterProxy.java:355)
+	at org.springframework.web.filter.DelegatingFilterProxy.doFilter(DelegatingFilterProxy.java:272)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111)
+	at org.springframework.web.filter.RequestContextFilter.doFilterInternal(RequestContextFilter.java:100)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111)
+	at org.springframework.web.filter.FormContentFilter.doFilterInternal(FormContentFilter.java:93)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111)
+	at org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:199)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111)
+	at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:164)
+	at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:77)
+	at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:540)
+	at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:115)
+	at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:86)
+	at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:71)
+	at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:347)
+	at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:411)
+	at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:71)
+	at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:1308)
+	at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:2202)
+	at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:74)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:947)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:481)
+	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:74)
+	at java.base/java.lang.Thread.run(Thread.java:842)
+2026-12-18 15:30:08.844 POST /api/user/register N/A N/A [31mWARN [0;39m - Resolved [org.springframework.web.bind.MethodArgumentNotValidException: Validation failed for argument [0] in public org.springframework.http.ResponseEntity<com.ravi.dto.response.ApiResponse> com.ravi.controller.UserController.userRegistration(com.ravi.dto.request.UserRegistrationRequest): [Field error in object 'userRegistrationRequest' on field 'fullName': rejected value []; codes [NotBlank.userRegistrationRequest.fullName,NotBlank.fullName,NotBlank.java.lang.String,NotBlank]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [userRegistrationRequest.fullName,fullName]; arguments []; default message [fullName]]; default message [Full name is required]] ]
+2026-12-18 15:30:08.844 POST /api/user/register 400 BAD_REQUEST [31mWARN [0;39m - HTTP request completed
+2026-12-18 15:31:20.805 N/A N/A N/A N/A [34mINFO [0;39m - Application shutdown requested.
+2026-12-18 15:31:20.811 N/A N/A N/A N/A [34mINFO [0;39m - Commencing graceful shutdown. Waiting for active requests to complete
+2026-12-18 15:31:20.812 N/A N/A N/A N/A [34mINFO [0;39m - Pausing ProtocolHandler ["http-nio-6064"]
+2026-12-18 15:31:21.129 N/A N/A N/A N/A [34mINFO [0;39m - Graceful shutdown complete
+2026-12-18 15:31:21.130 N/A N/A N/A N/A [34mINFO [0;39m - Stopping ProtocolHandler ["http-nio-6064"]
+2026-12-18 15:31:21.139 N/A N/A N/A N/A [34mINFO [0;39m - Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-12-18 15:31:21.146 N/A N/A N/A N/A [34mINFO [0;39m - HikariPool-1 - Shutdown initiated...
+2026-12-18 15:31:21.159 N/A N/A N/A N/A [34mINFO [0;39m - HikariPool-1 - Shutdown completed.

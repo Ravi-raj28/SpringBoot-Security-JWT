@@ -25,10 +25,10 @@ public class JwtService {
 	//Generate signing key
 	private SecretKey getSigningKey() {
 		
-		System.out.println(
+		/*System.out.println(
 			    "JWT secret decoded length: "
 			    + Decoders.BASE64.decode(jwtSecretKey).length
-			);
+			);*/
 		
 		return Keys.hmacShaKeyFor(Decoders.BASE64.decode(jwtSecretKey));
 		
