@@ -14,6 +14,7 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 
+import com.ravi.security.filter.HttpRequestLoggingFilter;
 import com.ravi.security.filter.JwtAuthenticationFilter;
 import com.ravi.security.handler.CustomAccessDeniedHandler;
 import com.ravi.security.handler.CustomAuthenticationEntryPoint;
@@ -24,6 +25,7 @@ import lombok.AllArgsConstructor;
 @AllArgsConstructor
 public class SecurityConfig {
 	
+	private final HttpRequestLoggingFilter httpRequestLoggingFilter;
 	private final CustomAuthenticationEntryPoint customAuthenticationEntryPoint;
 	private final CustomAccessDeniedHandler customAccessDeniedHandler;
 	private final JwtAuthenticationFilter jwtAuthenticationFilter;
@@ -63,13 +65,16 @@ public class SecurityConfig {
 		.exceptionHandling(exception -> exception
 			    .authenticationEntryPoint(customAuthenticationEntryPoint)
 			    .accessDeniedHandler(customAccessDeniedHandler)
+			    
 			   )
 		  .csrf(AbstractHttpConfigurer::disable)
+		  
 		  .addFilterBefore(
 				    jwtAuthenticationFilter,
 				    UsernamePasswordAuthenticationFilter.class
 				)
-		  
+		  .addFilterBefore(httpRequestLoggingFilter, 
+                  JwtAuthenticationFilter.class)
 		  .authorizeHttpRequests(auth-> auth
 				  .requestMatchers(
                          HttpMethod.POST,

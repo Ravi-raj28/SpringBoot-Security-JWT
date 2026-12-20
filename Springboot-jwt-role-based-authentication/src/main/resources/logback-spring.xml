@@ -10,12 +10,7 @@
         class="ch.qos.logback.core.ConsoleAppender">
 
         <encoder>
-            <pattern>%d{yyyy-MM-dd HH:mm:ss.SSS}
-        [%thread]
-        %highlight(%-5level)
-        %cyan(%logger{36})
-        [requestId=%X{requestId:-N/A}]
-        - %msg%n</pattern>
+            <pattern>%d{yyyy-MM-dd HH:mm:ss.SSS} %X{method} %X{requestUri} %X{statusCode} %X{statusName} %highlight(%-5level) - %msg%n</pattern>
         </encoder>
 
     </appender>
@@ -75,7 +70,11 @@
     </appender>
 
     <!-- Application logging level -->
-    <logger name="com.ravi" level="DEBUG"/>
+    <logger name="com.ravi" level="DEBUG"></logger>
+    <logger
+    	name="org.springframework.web.servlet.mvc.method.annotation.ExceptionHandlerExceptionResolver"
+    	level="ERROR">
+    </logger>
 
     <!-- Root logging configuration -->
     <root level="INFO">

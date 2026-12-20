@@ -23,9 +23,14 @@ public class HttpRequestLoggingFilter extends OncePerRequestFilter {
             HttpServletResponse response,
             FilterChain filterChain)
             throws ServletException, IOException {
-
+		
+		
         MDC.put("method", request.getMethod());
         MDC.put("requestUri", request.getRequestURI());
+        
+        log.info("[Request Enter] {} {}",
+                request.getMethod(),
+                request.getRequestURI());
 
         try {
             filterChain.doFilter(request, response);
@@ -44,15 +49,43 @@ public class HttpRequestLoggingFilter extends OncePerRequestFilter {
                     ? httpStatus.name()
                     : "UNKNOWN"
             );
+            
+            
+             String statusMessage = status >= 500 ? "ERROR"
+                    : status >= 400 ? "WARN"
+                    : "INFO";
+
+            String statusName = httpStatus != null
+                    ? httpStatus.name()
+                    : "UNKNOWN";
+
+            String logMessage = "[Request Leave] {} {} {} {}";
 
             if (status >= 500) {
-                log.error("HTTP request completed");
-            } else if (status >= 400) {
-                log.warn("HTTP request completed");
-            } else {
-                log.info("HTTP request completed");
-            }
+                log.error(logMessage,
+                        request.getMethod(),
+                        request.getRequestURI(),
+                        statusMessage,
+                        status,
+                        statusName);
 
+            } else if (status >= 400) {
+                log.warn(logMessage,
+                        request.getMethod(),
+                        request.getRequestURI(),
+                        statusMessage,
+                        status,
+                        statusName);
+
+            } else {
+                log.info(logMessage,
+                        request.getMethod(),
+                        request.getRequestURI(),
+                        statusMessage,
+                        status,
+                        statusName);
+            }
+            
             MDC.remove("method");
             MDC.remove("requestUri");
             MDC.remove("statusCode");

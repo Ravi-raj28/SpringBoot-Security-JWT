@@ -22,6 +22,8 @@ import lombok.extern.slf4j.Slf4j;
 
 
 import org.springframework.security.core.AuthenticationException;
+
+
 @RestControllerAdvice
 @Slf4j
 public class GlobalExceptionHandler {
@@ -62,8 +64,8 @@ public class GlobalExceptionHandler {
 		    
 		    log.error(
 				    "Validation failed.",
-				    request.getRequestURI(),
-				    ex
+				    request.getRequestURI()
+				    
 				);
 		    
 		    ValidationExceptionResponse response = new ValidationExceptionResponse(
@@ -198,11 +200,7 @@ public class GlobalExceptionHandler {
 	public ResponseEntity<ExceptionResponse> handleEmailAlreadyExists(
 			                              EmailAlreadyExistsException ex, HttpServletRequest request){
 		
-		log.error(
-			    "An account with this email address already exists. Request {} ",
-			    request.getRequestURI(),
-			    ex
-			);
+		log.warn("Exception: {}", ex.getClass().getSimpleName());
 		
 		//Prepare the response
 		ExceptionResponse response=new ExceptionResponse(
@@ -230,6 +228,8 @@ public class GlobalExceptionHandler {
 			    request.getRequestURI(),
 			    ex
 			);
+		
+		log.warn("Exception: {}", ex.getClass().getSimpleName());
 
 	    ExceptionResponse response = new ExceptionResponse(
 	            "ERROR",

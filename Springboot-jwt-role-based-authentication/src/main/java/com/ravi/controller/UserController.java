@@ -28,8 +28,6 @@ public class UserController {
 		public ResponseEntity<ApiResponse> userRegistration(@Valid @RequestBody UserRegistrationRequest request) {
 			
 			
-			System.out.println("User Registration input::"+request);
-			
 			//Invoke service method
 			ApiResponse registerUser = userService.registerUser(request);
 			
