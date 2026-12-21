@@ -106,7 +106,7 @@ public class UserServiceImpl implements IUserService {
 				             request.email(), 
 				             request.password()));
 		
-		//Get the autheticated object
+		//Get the authenticated object
 		UserDetails userDetails=(UserDetails)authentication.getPrincipal();
 		
 		//Generate the token
