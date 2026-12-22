@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+
+    <!-- Common log pattern -->
+    <property name="LOG_PATTERN"
+        value='%d{yyyy-MM-dd HH:mm:ss.SSS} %X{method:-N/A} %X{requestUri:-N/A} %X{statusCode:-N/A} %X{statusName:-N/A} %highlight(%-5level) - %msg%n'/>
+
+    <!-- Console Appender -->
+    <appender name="CONSOLE"
+        class="ch.qos.logback.core.ConsoleAppender">
+
+        <encoder>
+            <pattern>%d{yyyy-MM-dd HH:mm:ss.SSS} %X{method} %X{requestUri} %X{statusCode} %X{statusName} %highlight(%-5level) - %msg%n</pattern>
+        </encoder>
+
+    </appender>
+
+    <!-- Application Rolling File Appender -->
+    <appender name="APPLICATION-FILE"
+        class="ch.qos.logback.core.rolling.RollingFileAppender">
+
+        <file>logs/application.log</file>
+
+        <encoder>
+            <pattern>${LOG_PATTERN}</pattern>
+        </encoder>
+
+        <rollingPolicy
+            class="ch.qos.logback.core.rolling.SizeAndTimeBasedRollingPolicy">
+
+            <fileNamePattern>
+                logs/archive/application.%d{yyyy-MM-dd}.%i.log
+            </fileNamePattern>
+
+            <maxFileSize>10MB</maxFileSize>
+            <maxHistory>30</maxHistory>
+            <totalSizeCap>1GB</totalSizeCap>
+
+        </rollingPolicy>
+
+    </appender>
+
+    <!-- Error Rolling File Appender -->
+    <appender name="ERROR-FILE"
+        class="ch.qos.logback.core.rolling.RollingFileAppender">
+
+        <file>logs/error.log</file>
+
+        <filter class="ch.qos.logback.classic.filter.ThresholdFilter">
+            <level>ERROR</level>
+        </filter>
+
+        <encoder>
+            <pattern>${LOG_PATTERN}</pattern>
+        </encoder>
+
+        <rollingPolicy
+            class="ch.qos.logback.core.rolling.SizeAndTimeBasedRollingPolicy">
+
+            <fileNamePattern>
+                logs/archive/error.%d{yyyy-MM-dd}.%i.log
+            </fileNamePattern>
+
+            <maxFileSize>10MB</maxFileSize>
+            <maxHistory>30</maxHistory>
+            <totalSizeCap>1GB</totalSizeCap>
+
+        </rollingPolicy>
+
+    </appender>
+
+    <!-- Application logging level -->
+    <logger name="com.ravi" level="DEBUG"></logger>
+    <logger
+    	name="org.springframework.web.servlet.mvc.method.annotation.ExceptionHandlerExceptionResolver"
+    	level="ERROR">
+    </logger>
+
+    <!-- Root logging configuration -->
+    <root level="INFO">
+        <appender-ref ref="CONSOLE"/>
+        <appender-ref ref="APPLICATION-FILE"/>
+        <appender-ref ref="ERROR-FILE"/>
+    </root>
+
+</configuration>

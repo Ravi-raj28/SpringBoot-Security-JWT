@@ -19,6 +19,7 @@ import com.ravi.entity.RoleEntity;
 import com.ravi.entity.UserEntity;
 import com.ravi.entity.UserRoleEntity;
 import com.ravi.enums.RoleName;
+import com.ravi.exception.EmailAlreadyExistsException;
 import com.ravi.repository.IRoleRepository;
 import com.ravi.repository.IUserRepository;
 import com.ravi.repository.IUserRoleRepository;
@@ -64,7 +65,7 @@ public class UserServiceImpl implements IUserService {
 		//Check whether the email is already exists
 		if(userRepository.existsByEmail(request.email())) {
 			
-			throw new RuntimeException("Email already registered");
+			throw new EmailAlreadyExistsException();
 		}//if
 		
 		

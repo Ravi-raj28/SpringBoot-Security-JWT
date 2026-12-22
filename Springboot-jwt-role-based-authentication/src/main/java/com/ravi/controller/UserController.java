@@ -28,8 +28,6 @@ public class UserController {
 		public ResponseEntity<ApiResponse> userRegistration(@Valid @RequestBody UserRegistrationRequest request) {
 			
 			
-			System.out.println("User Registration input::"+request);
-			
 			//Invoke service method
 			ApiResponse registerUser = userService.registerUser(request);
 			
@@ -42,6 +40,8 @@ public class UserController {
 		@GetMapping("/dashboard")
 		public ResponseEntity<String> userDashboard() {
 		    return ResponseEntity.ok("Welcome to User Dashboard");
-		}
-
+		}//method
+		
+		
+		
 }//class

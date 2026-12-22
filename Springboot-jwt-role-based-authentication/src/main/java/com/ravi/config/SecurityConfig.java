@@ -4,7 +4,6 @@ import org.springframework.boot.web.servlet.FilterRegistrationBean;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;
-import org.springframework.http.HttpStatus;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.config.annotation.authentication.configuration.AuthenticationConfiguration;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
@@ -13,10 +12,12 @@ import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
-import org.springframework.security.web.authentication.HttpStatusEntryPoint;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 
+import com.ravi.security.filter.HttpRequestLoggingFilter;
 import com.ravi.security.filter.JwtAuthenticationFilter;
+import com.ravi.security.handler.CustomAccessDeniedHandler;
+import com.ravi.security.handler.CustomAuthenticationEntryPoint;
 
 import lombok.AllArgsConstructor;
 
@@ -24,7 +25,9 @@ import lombok.AllArgsConstructor;
 @AllArgsConstructor
 public class SecurityConfig {
 	
-	
+	private final HttpRequestLoggingFilter httpRequestLoggingFilter;
+	private final CustomAuthenticationEntryPoint customAuthenticationEntryPoint;
+	private final CustomAccessDeniedHandler customAccessDeniedHandler;
 	private final JwtAuthenticationFilter jwtAuthenticationFilter;
 
 	@Bean
@@ -60,16 +63,18 @@ public class SecurityConfig {
 		
 		http
 		.exceptionHandling(exception -> exception
-			    .authenticationEntryPoint(
-			        new HttpStatusEntryPoint(HttpStatus.UNAUTHORIZED)
-			    )
-			)
+			    .authenticationEntryPoint(customAuthenticationEntryPoint)
+			    .accessDeniedHandler(customAccessDeniedHandler)
+			    
+			   )
 		  .csrf(AbstractHttpConfigurer::disable)
+		  
 		  .addFilterBefore(
 				    jwtAuthenticationFilter,
 				    UsernamePasswordAuthenticationFilter.class
 				)
-		  
+		  .addFilterBefore(httpRequestLoggingFilter, 
+                  JwtAuthenticationFilter.class)
 		  .authorizeHttpRequests(auth-> auth
 				  .requestMatchers(
                          HttpMethod.POST,

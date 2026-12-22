@@ -1,4 +1,4 @@
-package com.ravi.dto.response;
+package com.ravi.exception;
 
 import java.time.Instant;
 
